@@ -3,282 +3,409 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b18">
-<title>Mi IA Personal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101d">
+<title>Mi IA Personal 3.0</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090b18;color:#f5f5ff;
- font-family:system-ui,Arial,sans-serif;
- min-height:100vh;
- display:flex;justify-content:center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.app{width:100%;max-width:650px;padding:20px 15px}
-header{text-align:center;padding:15px}
-.orb{
- width:85px;height:85px;margin:auto;
- display:grid;place-items:center;
- border-radius:50%;font-size:40px;
- background:linear-gradient(135deg,#527bff,#a855f7);
- box-shadow:0 0 40px #765cff80;
+
+body {
+  background: #10101d;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
-h1{font-size:27px;margin:14px 0 4px}
-.sub{color:#a5a9c5;font-size:13px}
-.status{
- text-align:center;color:#a5a9c5;
- margin:15px 0;padding:12px;
- background:#151a30;border-radius:20px;
- font-size:13px;
+
+.app {
+  max-width: 650px;
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
 }
-.chat{
- height:52vh;min-height:300px;max-height:520px;
- overflow-y:auto;background:#11172a;
- border:1px solid #29304b;border-radius:20px;
- padding:15px;display:flex;flex-direction:column;gap:12px;
+
+header {
+  text-align: center;
+  padding: 18px 0;
 }
-.msg{
- padding:12px 14px;border-radius:16px;
- max-width:88%;font-size:14px;line-height:1.5;
- white-space:pre-wrap;overflow-wrap:anywhere;
+
+header h1 {
+  color: #91baff;
+  font-size: 26px;
 }
-.bot{align-self:flex-start;background:#202b49}
-.me{align-self:flex-end;background:linear-gradient(135deg,#526fe0,#8053d7)}
-form{display:flex;gap:8px;margin-top:13px}
-input{
- flex:1;min-width:0;background:#151a30;
- border:1px solid #343c5c;border-radius:14px;
- padding:14px;color:white;font-size:14px;outline:none
+
+header p {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 7px;
 }
-button{
- border:0;border-radius:13px;padding:13px;
- background:#6658df;color:white;font-weight:600;
- cursor:pointer
+
+.avatar {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  margin: 15px auto;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  background: linear-gradient(135deg,#263c70,#a3bfff);
+  box-shadow: 0 0 35px #648cff55;
 }
-.actions{display:flex;gap:8px;margin-top:10px}
-.actions button{flex:1;background:#202944;font-size:12px}
-.actions .mic{background:linear-gradient(135deg,#526fe0,#a855f7)}
-button:disabled{opacity:.5}
-footer{text-align:center;color:#777f9d;font-size:11px;margin:18px 0}
+
+.status {
+  text-align: center;
+  color: #9dbbff;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.chat {
+  flex: 1;
+  min-height: 280px;
+  max-height: 48vh;
+  overflow-y: auto;
+  background: #191929;
+  border: 1px solid #292943;
+  border-radius: 18px;
+  padding: 15px;
+}
+
+.message {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #293552;
+  margin-right: 30px;
+}
+
+.user {
+  background: #54428a;
+  margin-left: 30px;
+  text-align: right;
+}
+
+.controls {
+  display: flex;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 13px;
+  border: 1px solid #383852;
+  background: #202035;
+  color: white;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 13px;
+  padding: 13px;
+  background: #648cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.send {
+  min-width: 65px;
+}
+
+.tools {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.tools button {
+  flex: 1;
+  background: #272741;
+  font-size: 12px;
+}
+
+.mic {
+  background: #7956c9 !important;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  padding: 20px 0 5px;
+}
+
 </style>
 </head>
+
 <body>
-<main class="app">
+
+<div class="app">
+
 <header>
- <div class="orb">🤖</div>
- <h1>Mi IA Personal</h1>
- <div class="sub">Tu asistente inteligente personal</div>
+  <h1>Mi IA Personal 3.0</h1>
+  <p>Tu asistente virtual personal 💙</p>
 </header>
 
-<div class="status" id="status">● Lista para conversar</div>
+<div class="avatar">💙</div>
 
-<section class="chat" id="chat">
- <div class="msg bot">
- ¡Hola! Soy Mi IA Personal. Estoy aquí para ayudarte.
- Puedes escribirme o hablar conmigo.
- </div>
-</section>
+<div class="status" id="status">
+  Rem está lista para hablar contigo
+</div>
 
-<form id="form">
- <input id="input" placeholder="Escribe tu mensaje..." autocomplete="off">
- <button>Enviar</button>
-</form>
+<div class="chat" id="chat">
+  <div class="message bot">
+    ¡Hola! Soy tu asistente personal. 💙
+    Puedes escribirme o hablar conmigo.
+    ¿En qué puedo ayudarte?
+  </div>
+</div>
 
-<div class="actions">
- <button class="mic" id="mic">🎙️ Hablar</button>
- <button id="voice">🔊 Voz</button>
- <button id="clear">🗑️ Borrar</button>
+<div class="controls">
+  <input
+    id="input"
+    type="text"
+    placeholder="Escribe un mensaje..."
+    autocomplete="off"
+  >
+  <button class="send" id="send">Enviar</button>
+</div>
+
+<div class="tools">
+  <button class="mic" id="mic">🎙️ Hablar</button>
+  <button id="voice">🔊 Voz: ON</button>
+  <button id="clear">🗑️ Borrar</button>
 </div>
 
 <footer>
- Mi IA Personal · Proyecto independiente
+  Mi IA Personal 3.0 · Creada con 💙
 </footer>
-</main>
+
+</div>
 
 <script>
-// CONFIGURACIÓN
-// La URL debe apuntar a un servidor seguro propio.
-// Nunca pongas una API KEY secreta aquí.
-const AI_ENDPOINT = "";
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const statusText = document.getElementById("status");
 
-const chat=document.getElementById("chat");
-const input=document.getElementById("input");
-const status=document.getElementById("status");
-
-let voiceEnabled=true;
-let history=[];
+let voiceEnabled = true;
+let history = [];
 
 try {
- history=JSON.parse(localStorage.getItem("mia_history")||"[]");
-} catch(e) { history=[]; }
-
-function save(){
- localStorage.setItem("mia_history",JSON.stringify(history.slice(-50)));
+  history = JSON.parse(
+    localStorage.getItem("rem_history") || "[]"
+  );
+} catch {
+  history = [];
 }
 
-function add(text,type,store=true){
- const el=document.createElement("div");
- el.className="msg "+type;
- el.textContent=text;
- chat.appendChild(el);
- chat.scrollTop=chat.scrollHeight;
- if(store){
-  history.push({text,type});
-  save();
- }
+function saveHistory() {
+  try {
+    localStorage.setItem(
+      "rem_history",
+      JSON.stringify(history.slice(-100))
+    );
+  } catch {}
 }
 
-function restore(){
- history.forEach(m=>add(m.text,m.type,false));
+function addMessage(text, type, save = true) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+
+  if (save) {
+    history.push({text, type});
+    saveHistory();
+  }
 }
 
-function speak(text){
- if(!voiceEnabled || !("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang="es-MX";
- u.rate=1;
- u.pitch=1.08;
-
- const voices=speechSynthesis.getVoices();
- const female=voices.find(v=>
-  /female|mujer|paulina|monica|lucia/i.test(v.name)
-  && /es/i.test(v.lang)
- );
- const spanish=voices.find(v=>/^es/i.test(v.lang));
- if(female)u.voice=female;
- else if(spanish)u.voice=spanish;
-
- speechSynthesis.speak(u);
+function loadHistory() {
+  history.forEach(item => {
+    addMessage(item.text, item.type, false);
+  });
 }
 
-function localAnswer(text){
- const t=text.toLowerCase();
+function speak(text) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
 
- if(t.includes("hola"))
-  return "¡Hola! Qué gusto conversar contigo. ¿Cómo puedo ayudarte?";
+  speechSynthesis.cancel();
 
- if(t.includes("hora"))
-  return "La hora es "+new Date().toLocaleTimeString("es-MX");
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "es-MX";
+  utterance.rate = 0.95;
+  utterance.pitch = 1.12;
+  utterance.volume = 1;
 
- if(t.includes("fecha")||t.includes("día es hoy"))
-  return "Hoy es "+new Date().toLocaleDateString("es-MX",{dateStyle:"full"});
+  const voices = speechSynthesis.getVoices();
 
- if(t.includes("cómo te llamas")||t.includes("tu nombre"))
-  return "Me llamo Mi IA Personal. Soy tu asistente virtual.";
+  const spanishVoice = voices.find(v =>
+    v.lang.toLowerCase() === "es-mx"
+  ) || voices.find(v =>
+    v.lang.toLowerCase().startsWith("es")
+  );
 
- if(t.includes("quién eres"))
-  return "Soy Mi IA Personal, una asistente virtual que estamos construyendo juntos.";
+  if (spanishVoice) {
+    utterance.voice = spanishVoice;
+  }
 
- if(t.includes("ayuda"))
-  return "Puedo conversar, decirte la hora y la fecha, escuchar tu voz y responderte hablando. Para responder preguntas abiertas necesitamos conectar mi motor de inteligencia artificial.";
-
- if(t.includes("gracias"))
-  return "¡De nada! Estoy aquí para ayudarte.";
-
- return "He recibido tu mensaje. Para responder preguntas abiertas y razonar sobre distintos temas necesito tener conectado el motor de inteligencia artificial.";
+  speechSynthesis.speak(utterance);
 }
 
-async function askAI(text){
- if(!AI_ENDPOINT){
-  return localAnswer(text);
- }
+function respond(text) {
+  const t = text.toLowerCase().trim();
+  let answer = "";
 
- const messages=[
-  {role:"system",content:
-   "Eres Mi IA Personal, una asistente virtual amable, respetuosa y clara. Hablas español."},
-  ...history.filter(m=>m.type==="me"||m.type==="bot")
-   .slice(-12).map(m=>({
-    role:m.type==="me"?"user":"assistant",
-    content:m.text
-   }))
- ];
+  if (/hola|buenas|holi/.test(t)) {
+    answer = "¡Holaaa! Qué gusto saludarte. ¿Cómo puedo ayudarte hoy?";
+  }
+  else if (/cómo estás|como estas/.test(t)) {
+    answer = "Estoy funcionando perfectamente. Gracias por preguntar. ¿Y qué hacemos hoy?";
+  }
+  else if (/tu nombre|quién eres|quien eres/.test(t)) {
+    answer = "Soy tu asistente virtual personal. Puedes llamarme Rem.";
+  }
+  else if (/hora/.test(t)) {
+    answer = "La hora de tu dispositivo es " +
+      new Date().toLocaleTimeString("es-MX");
+  }
+  else if (/fecha|día|dia/.test(t)) {
+    answer = "Hoy es " +
+      new Date().toLocaleDateString("es-MX", {
+        dateStyle: "full"
+      });
+  }
+  else if (/gracias/.test(t)) {
+    answer = "¡De nada! Estoy aquí para ayudarte.";
+  }
+  else if (/adiós|adios|hasta luego/.test(t)) {
+    answer = "¡Hasta pronto! Que tengas un bonito día.";
+  }
+  else if (/ayuda/.test(t)) {
+    answer = "Puedo saludarte, decirte la hora y la fecha, y conversar mediante mis respuestas básicas. Para responder preguntas generales necesitaremos conectar una inteligencia artificial real.";
+  }
+  else if (/qué puedes hacer|que puedes hacer/.test(t)) {
+    answer = "Puedo escucharte, hablar contigo, guardar nuestro historial y realizar algunas funciones básicas. Más adelante podremos conectar una IA avanzada.";
+  }
+  else {
+    answer = "He recibido tu mensaje: " + text +
+      ". Todavía necesito conectar un modelo de inteligencia artificial para darte respuestas más completas.";
+  }
 
- const response=await fetch(AI_ENDPOINT,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({messages})
- });
-
- if(!response.ok)throw new Error("Error al conectar con la IA");
-
- const data=await response.json();
- return data.choices?.[0]?.message?.content
-  ||"No recibí una respuesta válida.";
-}
-
-async function send(text){
- text=text.trim();
- if(!text)return;
-
- add(text,"me");
- input.value="";
- status.textContent="● Pensando...";
-
- try{
-  const answer=await askAI(text);
-  add(answer,"bot");
+  addMessage(answer, "bot");
   speak(answer);
-  status.textContent="● Lista para conversar";
- }catch(e){
-  add("No pude conectarme con el servicio de IA. Comprueba la conexión e inténtalo de nuevo.","bot");
-  status.textContent="● Error de conexión";
- }
 }
 
-document.getElementById("form").addEventListener("submit",e=>{
- e.preventDefault();
- send(input.value);
+function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+  respond(text);
+}
+
+document.getElementById("send").addEventListener(
+  "click", sendMessage
+);
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
 });
 
-document.getElementById("voice").onclick=()=>{
- voiceEnabled=!voiceEnabled;
- document.getElementById("voice").textContent=
-  voiceEnabled?"🔊 Voz":"🔇 Voz apagada";
- if(!voiceEnabled)speechSynthesis.cancel();
-};
+document.getElementById("voice").addEventListener("click", () => {
+  voiceEnabled = !voiceEnabled;
 
-document.getElementById("clear").onclick=()=>{
- if(!confirm("¿Borrar toda la conversación guardada?"))return;
- history=[];
- save();
- chat.innerHTML="";
- add("¡Hola de nuevo! ¿En qué puedo ayudarte?","bot");
-};
+  document.getElementById("voice").textContent =
+    voiceEnabled ? "🔊 Voz: ON" : "🔇 Voz: OFF";
 
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-
-if(SR){
- const rec=new SR();
- rec.lang="es-MX";
- rec.interimResults=false;
-
- rec.onstart=()=>{
-  status.textContent="● Te estoy escuchando...";
-  document.getElementById("mic").textContent="👂 Escuchando";
- };
- rec.onresult=e=>{
-  send(e.results[0][0].transcript);
- };
- rec.onerror=e=>{
-  status.textContent=e.error==="not-allowed"
-   ?"● Permiso de micrófono bloqueado"
-   :"● No pude reconocer tu voz";
- };
- rec.onend=()=>{
-  document.getElementById("mic").textContent="🎙️ Hablar";
- };
- document.getElementById("mic").onclick=()=>{
-  try{rec.start()}catch(e){
-   status.textContent="● Espera un momento e inténtalo";
+  if (!voiceEnabled && "speechSynthesis" in window) {
+    speechSynthesis.cancel();
   }
- };
-}else{
- document.getElementById("mic").disabled=true;
- document.getElementById("mic").textContent="Voz no disponible";
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm("¿Quieres borrar todo el historial?")) return;
+
+  history = [];
+  saveHistory();
+  chat.innerHTML = "";
+
+  addMessage("¡Hola de nuevo! ¿En qué puedo ayudarte?", "bot");
+});
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+document.getElementById("mic").addEventListener("click", () => {
+  if (!SpeechRecognition) {
+    statusText.textContent =
+      "Tu navegador no admite reconocimiento de voz.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "es-MX";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    statusText.textContent = "🎙️ Te estoy escuchando...";
+  };
+
+  recognition.onresult = event => {
+    const text = event.results[0][0].transcript;
+    input.value = text;
+    sendMessage();
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent =
+      "No pude escucharte. Revisa el permiso del micrófono.";
+  };
+
+  recognition.onend = () => {
+    statusText.textContent =
+      "Rem está lista para hablar contigo 💙";
+  };
+
+  try {
+    recognition.start();
+  } catch {
+    statusText.textContent =
+      "No se pudo iniciar el micrófono. Inténtalo nuevamente.";
+  }
+});
+
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
 }
 
-restore();
+loadHistory();
 </script>
+
 </body>
 </html>

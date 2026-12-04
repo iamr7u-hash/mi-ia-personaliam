@@ -5,407 +5,1156 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10101d">
-<title>Mi IA Personal 3.0</title>
+<title>REM 3.2 - Advanced Core</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+:root {
+  --bg:#10101d;
+  --panel:#191929;
+  --panel2:#24243b;
+  --text:#f5f6ff;
+  --muted:#a5a8c0;
+  --blue:#91baff;
+  --purple:#7656c9;
+  --border:#34344e;
 }
-
-body {
-  background: #10101d;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,Arial,sans-serif;
 }
-
-.app {
-  max-width: 650px;
-  margin: auto;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
+button,input,textarea{font:inherit}
+button{
+  border:0;border-radius:12px;padding:11px 14px;
+  background:#648cff;color:white;font-weight:600;
+  cursor:pointer;
 }
-
-header {
-  text-align: center;
-  padding: 18px 0;
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{
+  width:100%;background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);border-radius:12px;
+  padding:12px;outline:none;
 }
-
-header h1 {
-  color: #91baff;
-  font-size: 26px;
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:85px}
+.app{
+  max-width:1000px;margin:auto;min-height:100vh;
+  padding:14px;display:flex;flex-direction:column;
 }
-
-header p {
-  color: #aaa;
-  font-size: 13px;
-  margin-top: 7px;
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;padding:10px 0 16px;
 }
-
-.avatar {
-  width: 125px;
-  height: 125px;
-  border-radius: 50%;
-  margin: 15px auto;
-  display: grid;
-  place-items: center;
-  font-size: 65px;
-  background: linear-gradient(135deg,#263c70,#a3bfff);
-  box-shadow: 0 0 35px #648cff55;
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:49px;height:49px;border-radius:50%;
+  display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(135deg,#263c70,#a3bfff);
+  box-shadow:0 0 24px #648cff55;
 }
-
-.status {
-  text-align: center;
-  color: #9dbbff;
-  font-size: 13px;
-  margin-bottom: 15px;
+h1{font-size:22px;color:var(--blue);margin:0}
+.subtitle{font-size:12px;color:var(--muted)}
+.header-actions{display:flex;gap:7px}
+.icon{background:var(--panel2)}
+.status{
+  text-align:center;color:var(--blue);
+  font-size:12px;padding:7px;margin-bottom:10px;
 }
-
-.chat {
-  flex: 1;
-  min-height: 280px;
-  max-height: 48vh;
-  overflow-y: auto;
-  background: #191929;
-  border: 1px solid #292943;
-  border-radius: 18px;
-  padding: 15px;
+.layout{display:flex;gap:12px;flex:1;min-height:0}
+.sidebar{
+  width:225px;flex-shrink:0;background:var(--panel);
+  border:1px solid var(--border);border-radius:17px;
+  padding:12px;display:flex;flex-direction:column;gap:9px;
 }
-
-.message {
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  border-radius: 14px;
-  line-height: 1.5;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+.sidebar h3{
+  font-size:11px;letter-spacing:1px;color:var(--muted);
+  margin:8px 0 2px;
 }
-
-.bot {
-  background: #293552;
-  margin-right: 30px;
+.sidebar button{
+  background:var(--panel2);width:100%;text-align:left;
+  font-size:12px;
 }
-
-.user {
-  background: #54428a;
-  margin-left: 30px;
-  text-align: right;
+.chat-list{overflow:auto;max-height:35vh}
+.chat-item{
+  background:var(--panel2);padding:10px;
+  border-radius:10px;margin:5px 0;font-size:12px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  cursor:pointer;
 }
-
-.controls {
-  display: flex;
-  gap: 9px;
-  margin-top: 15px;
+.chat-item.active{background:#354a73}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat{
+  flex:1;min-height:350px;max-height:62vh;
+  overflow-y:auto;background:var(--panel);
+  border:1px solid var(--border);border-radius:17px;
+  padding:14px;
 }
-
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border-radius: 13px;
-  border: 1px solid #383852;
-  background: #202035;
-  color: white;
-  outline: none;
+.message{
+  padding:12px 14px;margin-bottom:12px;
+  border-radius:14px;line-height:1.55;font-size:14px;
+  white-space:pre-wrap;overflow-wrap:anywhere;
 }
-
-button {
-  border: none;
-  border-radius: 13px;
-  padding: 13px;
-  background: #648cff;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+.bot{background:#293552;margin-right:20px}
+.user{background:#54428a;margin-left:20px}
+.message small{
+  display:block;color:#c5cce0;font-size:10px;margin-top:7px;
 }
-
-button:active {
-  transform: scale(.96);
+.composer{display:flex;gap:8px;margin-top:12px}
+.composer input{flex:1;min-width:0}
+.tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.tools button{flex:1;background:var(--panel2);font-size:12px}
+.tools .mic{background:var(--purple)}
+.typing{color:var(--muted);font-size:13px;padding:9px}
+.panel{
+  display:none;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;
+  padding:15px;margin-top:12px;
 }
-
-.send {
-  min-width: 65px;
+.panel.show{display:block}
+.panel h2{font-size:17px;color:var(--blue);margin:0 0 12px}
+.panel label{
+  display:block;font-size:12px;color:var(--muted);
+  margin:12px 0 5px;
 }
-
-.tools {
-  display: flex;
-  gap: 9px;
-  margin-top: 12px;
+.panel button{margin-top:9px}
+.item{
+  background:var(--panel2);padding:11px;
+  border-radius:11px;margin-top:8px;
+  overflow-wrap:anywhere;font-size:13px;
 }
-
-.tools button {
-  flex: 1;
-  background: #272741;
-  font-size: 12px;
+.item button{margin-left:6px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1}
+footer{text-align:center;color:#777;font-size:11px;padding:17px}
+.hidden{display:none!important}
+body.light{
+  --bg:#edf1fa;--panel:#fff;--panel2:#e9edf7;
+  --text:#20243a;--muted:#666e85;--border:#d5dbea;
 }
-
-.mic {
-  background: #7956c9 !important;
+body.light .bot{background:#e0e9fc;color:#17233f}
+body.light .user{background:#e8dcff;color:#30204d}
+@media(max-width:650px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%}
+  .chat-list{display:flex;gap:6px;max-height:90px;overflow-x:auto}
+  .chat-item{min-width:120px;margin:0}
+  .chat{max-height:52vh;min-height:300px}
+  header{align-items:flex-start}
 }
-
-footer {
-  text-align: center;
-  color: #777;
-  font-size: 11px;
-  padding: 20px 0 5px;
-}
-
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
 <header>
-  <h1>Mi IA Personal 3.0</h1>
-  <p>Tu asistente virtual personal 💙</p>
+  <div class="brand">
+    <div class="avatar">💙</div>
+    <div>
+      <h1 id="brandName">Rem</h1>
+      <div class="subtitle">Advanced Personal Assistant</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon" id="themeBtn">🌙</button>
+    <button class="icon" id="settingsBtn">⚙️</button>
+  </div>
 </header>
 
-<div class="avatar">💙</div>
+<div class="status" id="status">Rem está lista para ayudarte 💙</div>
 
-<div class="status" id="status">
-  Rem está lista para hablar contigo
-</div>
+<div class="layout">
 
-<div class="chat" id="chat">
-  <div class="message bot">
-    ¡Hola! Soy tu asistente personal. 💙
-    Puedes escribirme o hablar conmigo.
-    ¿En qué puedo ayudarte?
+<aside class="sidebar">
+  <button id="newChat">＋ Nueva conversación</button>
+
+  <h3>CONVERSACIONES</h3>
+  <input id="searchChats" placeholder="Buscar conversación...">
+  <div class="chat-list" id="chatList"></div>
+
+  <h3>HERRAMIENTAS</h3>
+  <button id="memoryBtn">🧠 Memoria</button>
+  <button id="notesBtn">📝 Notas</button>
+  <button id="exportBtn">💾 Crear respaldo</button>
+  <button id="importBtn">📂 Restaurar respaldo</button>
+  <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+</aside>
+
+<main class="main">
+  <div class="chat" id="chat"></div>
+
+  <div class="composer">
+    <input id="input" placeholder="Escribe un mensaje a Rem..." autocomplete="off">
+    <button id="send">Enviar</button>
   </div>
+
+  <div class="tools">
+    <button class="mic" id="mic">🎙️ Hablar</button>
+    <button id="voice">🔊 Voz ON</button>
+    <button id="stopVoice">⏹ Detener voz</button>
+    <button id="stopAI">✋ Detener IA</button>
+  </div>
+</main>
 </div>
 
-<div class="controls">
-  <input
-    id="input"
-    type="text"
-    placeholder="Escribe un mensaje..."
-    autocomplete="off"
-  >
-  <button class="send" id="send">Enviar</button>
-</div>
+<section class="panel" id="settingsPanel">
+  <h2>⚙️ Configuración</h2>
 
-<div class="tools">
-  <button class="mic" id="mic">🎙️ Hablar</button>
-  <button id="voice">🔊 Voz: ON</button>
-  <button id="clear">🗑️ Borrar</button>
-</div>
+  <label>Nombre del asistente</label>
+  <input id="assistantName" maxlength="30">
 
-<footer>
-  Mi IA Personal 3.0 · Creada con 💙
-</footer>
+  <label>Personalidad</label>
+  <textarea id="personality"></textarea>
 
+  <label>Dirección del servidor de IA</label>
+  <input id="endpoint" placeholder="https://tu-worker.workers.dev">
+
+  <p class="subtitle">
+    El servidor debe aceptar solicitudes POST y devolver
+    una respuesta JSON con la propiedad reply.
+    No coloques claves privadas en este campo.
+  </p>
+
+  <button id="saveSettings">Guardar cambios</button>
+</section>
+
+<section class="panel" id="memoryPanel">
+  <h2>🧠 Memoria de Rem</h2>
+  <p class="subtitle">Recuerdos que puedes agregar, consultar y eliminar.</p>
+  <label>Nuevo recuerdo</label>
+  <textarea id="memoryInput" placeholder="Escribe algo que Rem deba recordar..."></textarea>
+  <button id="addMemory">Guardar recuerdo</button>
+  <div id="memoryList"></div>
+</section>
+
+<section class="panel" id="notesPanel">
+  <h2>📝 Mis notas</h2>
+  <label>Escribir nota</label>
+  <textarea id="noteInput" placeholder="Escribe una nota..."></textarea>
+  <button id="addNote">Guardar nota</button>
+  <div id="noteList"></div>
+</section>
+
+<footer>REM 3.2 · Advanced Core · 💙</footer>
 </div>
 
 <script>
-const chat = document.getElementById("chat");
-const input = document.getElementById("input");
-const statusText = document.getElementById("status");
+"use strict";
 
-let voiceEnabled = true;
-let history = [];
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
 
-try {
-  history = JSON.parse(
-    localStorage.getItem("rem_history") || "[]"
-  );
-} catch {
-  history = [];
-}
+const STORAGE_KEY = "rem_32_database";
+const LEGACY_KEY = "rem_history";
+const MAX_MESSAGES = 300;
+const MAX_CHATS = 50;
 
-function saveHistory() {
+const $ = id => document.getElementById(id);
+
+const DEFAULTS = {
+  version: 2,
+  chats: [],
+  activeChat: null,
+  memories: [],
+  notes: [],
+  settings: {
+    name: "Rem",
+    personality:
+      "Eres Rem, una asistente amable, respetuosa, inteligente y útil. Habla español de México. Sé clara, honesta y natural.",
+    endpoint: "",
+    voice: true,
+    theme: "dark"
+  }
+};
+
+let data = loadDatabase();
+let busy = false;
+let abortController = null;
+let recognition = null;
+let listening = false;
+
+/* =========================================
+   2. BASE DE DATOS LOCAL Y MIGRACIÓN
+========================================= */
+
+function loadDatabase() {
   try {
-    localStorage.setItem(
-      "rem_history",
-      JSON.stringify(history.slice(-100))
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (raw) {
+      const saved = JSON.parse(raw);
+
+      return {
+        ...structuredClone(DEFAULTS),
+        ...saved,
+        settings: {
+          ...DEFAULTS.settings,
+          ...(saved.settings || {})
+        },
+        chats: Array.isArray(saved.chats) ? saved.chats : [],
+        memories: Array.isArray(saved.memories) ? saved.memories : [],
+        notes: Array.isArray(saved.notes) ? saved.notes : []
+      };
+    }
+
+    // Recuperar el historial de Rem 3.0.
+    const oldHistory = JSON.parse(
+      localStorage.getItem(LEGACY_KEY) || "[]"
     );
-  } catch {}
-}
 
-function addMessage(text, type, save = true) {
-  const message = document.createElement("div");
-  message.className = "message " + type;
-  message.textContent = text;
-  chat.appendChild(message);
-  chat.scrollTop = chat.scrollHeight;
+    const migrated = structuredClone(DEFAULTS);
 
-  if (save) {
-    history.push({text, type});
-    saveHistory();
+    if (Array.isArray(oldHistory) && oldHistory.length) {
+      migrated.chats.push({
+        id: createId(),
+        title: "Historial de Rem 3.0",
+        created: Date.now(),
+        updated: Date.now(),
+        messages: oldHistory.slice(-MAX_MESSAGES).map(item => ({
+          role: item.type === "user" ? "user" : "assistant",
+          text: String(item.text || ""),
+          time: Date.now()
+        }))
+      });
+
+      migrated.activeChat = migrated.chats[0].id;
+    }
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return migrated;
+
+  } catch (error) {
+    console.error("Error de almacenamiento:", error);
+    return structuredClone(DEFAULTS);
   }
 }
 
-function loadHistory() {
-  history.forEach(item => {
-    addMessage(item.text, item.type, false);
+function createId() {
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+function saveDatabase() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.error(error);
+    setStatus("No se pudieron guardar los datos. Revisa el espacio disponible.");
+    return false;
+  }
+}
+
+function setStatus(message) {
+  $("status").textContent = message;
+}
+
+function currentChat() {
+  return data.chats.find(c => c.id === data.activeChat);
+}
+
+/* =========================================
+   3. CONVERSACIONES
+========================================= */
+
+function createChat() {
+  const chat = {
+    id: createId(),
+    title: "Nueva conversación",
+    created: Date.now(),
+    updated: Date.now(),
+    messages: []
+  };
+
+  data.chats.unshift(chat);
+  data.chats = data.chats.slice(0, MAX_CHATS);
+  data.activeChat = chat.id;
+
+  saveDatabase();
+  renderAll();
+
+  addMessage("¡Hola! Soy Rem. 💙 ¿En qué puedo ayudarte?", "assistant");
+}
+
+function deleteChat(id) {
+  const chat = data.chats.find(c => c.id === id);
+  if (!chat) return;
+
+  if (!confirm("¿Eliminar esta conversación?")) return;
+
+  data.chats = data.chats.filter(c => c.id !== id);
+
+  if (data.activeChat === id) {
+    data.activeChat = data.chats[0]?.id || null;
+  }
+
+  saveDatabase();
+
+  if (!data.activeChat) createChat();
+  else renderAll();
+}
+
+function renameChat(chat) {
+  const name = prompt("Nuevo nombre:", chat.title);
+  if (!name || !name.trim()) return;
+
+  chat.title = name.trim().slice(0, 70);
+  saveDatabase();
+  renderChatList();
+}
+
+function addMessage(text, role) {
+  const chat = currentChat();
+  if (!chat) return;
+
+  const message = {
+    role,
+    text: String(text),
+    time: Date.now()
+  };
+
+  chat.messages.push(message);
+  chat.messages = chat.messages.slice(-MAX_MESSAGES);
+  chat.updated = Date.now();
+
+  if (role === "user" && chat.title === "Nueva conversación") {
+    chat.title = text.slice(0, 35);
+  }
+
+  saveDatabase();
+  renderMessage(message);
+  renderChatList();
+}
+
+/* =========================================
+   4. INTERFAZ
+========================================= */
+
+function renderAll() {
+  renderChatList();
+  renderChat();
+  renderMemories();
+  renderNotes();
+  applySettings();
+}
+
+function renderChatList() {
+  const list = $("chatList");
+  list.replaceChildren();
+
+  const query = $("searchChats").value.toLowerCase();
+
+  data.chats
+    .filter(c => c.title.toLowerCase().includes(query))
+    .forEach(chat => {
+      const item = document.createElement("div");
+      item.className =
+        "chat-item" + (chat.id === data.activeChat ? " active" : "");
+
+      item.textContent = chat.title;
+      item.title = "Pulsa para abrir. Mantén pulsado para cambiar el nombre.";
+
+      item.addEventListener("click", () => {
+        data.activeChat = chat.id;
+        saveDatabase();
+        renderAll();
+      });
+
+      item.addEventListener("contextmenu", event => {
+        event.preventDefault();
+
+        const action = prompt(
+          "Escribe 1 para renombrar o 2 para eliminar."
+        );
+
+        if (action === "1") renameChat(chat);
+        if (action === "2") deleteChat(chat.id);
+      });
+
+      list.appendChild(item);
+    });
+}
+
+function renderChat() {
+  const box = $("chat");
+  box.replaceChildren();
+
+  const chat = currentChat();
+  if (!chat) return;
+
+  chat.messages.forEach(message => {
+    renderMessage(message, false);
   });
+
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderMessage(message, append = true) {
+  const element = document.createElement("div");
+
+  element.className =
+    "message " + (message.role === "user" ? "user" : "bot");
+
+  const content = document.createElement("div");
+  content.textContent = message.text;
+  element.appendChild(content);
+
+  const time = document.createElement("small");
+  time.textContent = new Date(message.time || Date.now())
+    .toLocaleTimeString("es-MX", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  element.appendChild(time);
+
+  if (append) {
+    $("chat").appendChild(element);
+    $("chat").scrollTop = $("chat").scrollHeight;
+  }
+
+  return element;
+}
+
+/* =========================================
+   5. SISTEMA DE VOZ
+========================================= */
+
+function getVoices() {
+  if (!("speechSynthesis" in window)) return [];
+
+  return speechSynthesis.getVoices();
 }
 
 function speak(text) {
-  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+  if (!data.settings.voice) return;
 
-  speechSynthesis.cancel();
+  if (!("speechSynthesis" in window)) {
+    setStatus("Tu navegador no permite reproducir voz.");
+    return;
+  }
+
+  stopVoice();
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "es-MX";
-  utterance.rate = 0.95;
-  utterance.pitch = 1.12;
+  utterance.rate = 0.96;
+  utterance.pitch = 1.08;
   utterance.volume = 1;
 
-  const voices = speechSynthesis.getVoices();
+  const voices = getVoices();
 
-  const spanishVoice = voices.find(v =>
-    v.lang.toLowerCase() === "es-mx"
-  ) || voices.find(v =>
-    v.lang.toLowerCase().startsWith("es")
-  );
+  const voice =
+    voices.find(v => v.lang.toLowerCase() === "es-mx") ||
+    voices.find(v => v.lang.toLowerCase().startsWith("es"));
 
-  if (spanishVoice) {
-    utterance.voice = spanishVoice;
-  }
+  if (voice) utterance.voice = voice;
+
+  utterance.onstart = () => setStatus("Rem está hablando...");
+  utterance.onend = () => setStatus("Rem está lista 💙");
+  utterance.onerror = () => setStatus("Error al reproducir la voz.");
 
   speechSynthesis.speak(utterance);
 }
 
-function respond(text) {
-  const t = text.toLowerCase().trim();
-  let answer = "";
-
-  if (/hola|buenas|holi/.test(t)) {
-    answer = "¡Holaaa! Qué gusto saludarte. ¿Cómo puedo ayudarte hoy?";
-  }
-  else if (/cómo estás|como estas/.test(t)) {
-    answer = "Estoy funcionando perfectamente. Gracias por preguntar. ¿Y qué hacemos hoy?";
-  }
-  else if (/tu nombre|quién eres|quien eres/.test(t)) {
-    answer = "Soy tu asistente virtual personal. Puedes llamarme Rem.";
-  }
-  else if (/hora/.test(t)) {
-    answer = "La hora de tu dispositivo es " +
-      new Date().toLocaleTimeString("es-MX");
-  }
-  else if (/fecha|día|dia/.test(t)) {
-    answer = "Hoy es " +
-      new Date().toLocaleDateString("es-MX", {
-        dateStyle: "full"
-      });
-  }
-  else if (/gracias/.test(t)) {
-    answer = "¡De nada! Estoy aquí para ayudarte.";
-  }
-  else if (/adiós|adios|hasta luego/.test(t)) {
-    answer = "¡Hasta pronto! Que tengas un bonito día.";
-  }
-  else if (/ayuda/.test(t)) {
-    answer = "Puedo saludarte, decirte la hora y la fecha, y conversar mediante mis respuestas básicas. Para responder preguntas generales necesitaremos conectar una inteligencia artificial real.";
-  }
-  else if (/qué puedes hacer|que puedes hacer/.test(t)) {
-    answer = "Puedo escucharte, hablar contigo, guardar nuestro historial y realizar algunas funciones básicas. Más adelante podremos conectar una IA avanzada.";
-  }
-  else {
-    answer = "He recibido tu mensaje: " + text +
-      ". Todavía necesito conectar un modelo de inteligencia artificial para darte respuestas más completas.";
-  }
-
-  addMessage(answer, "bot");
-  speak(answer);
-}
-
-function sendMessage() {
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  addMessage(text, "user");
-  input.value = "";
-  respond(text);
-}
-
-document.getElementById("send").addEventListener(
-  "click", sendMessage
-);
-
-input.addEventListener("keydown", e => {
-  if (e.key === "Enter") sendMessage();
-});
-
-document.getElementById("voice").addEventListener("click", () => {
-  voiceEnabled = !voiceEnabled;
-
-  document.getElementById("voice").textContent =
-    voiceEnabled ? "🔊 Voz: ON" : "🔇 Voz: OFF";
-
-  if (!voiceEnabled && "speechSynthesis" in window) {
+function stopVoice() {
+  if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
   }
-});
+}
 
-document.getElementById("clear").addEventListener("click", () => {
-  if (!confirm("¿Quieres borrar todo el historial?")) return;
+function toggleVoice() {
+  data.settings.voice = !data.settings.voice;
 
-  history = [];
-  saveHistory();
-  chat.innerHTML = "";
+  if (!data.settings.voice) stopVoice();
 
-  addMessage("¡Hola de nuevo! ¿En qué puedo ayudarte?", "bot");
-});
+  saveDatabase();
+  applySettings();
+}
 
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+function startMicrophone() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-document.getElementById("mic").addEventListener("click", () => {
   if (!SpeechRecognition) {
-    statusText.textContent =
-      "Tu navegador no admite reconocimiento de voz.";
+    setStatus("Tu navegador no admite reconocimiento de voz.");
     return;
   }
 
-  const recognition = new SpeechRecognition();
+  if (listening && recognition) {
+    recognition.stop();
+    return;
+  }
 
+  recognition = new SpeechRecognition();
   recognition.lang = "es-MX";
   recognition.continuous = false;
-  recognition.interimResults = false;
+  recognition.interimResults = true;
 
   recognition.onstart = () => {
-    statusText.textContent = "🎙️ Te estoy escuchando...";
+    listening = true;
+    $("mic").textContent = "⏹ Detener escucha";
+    setStatus("🎙️ Rem está escuchando...");
   };
 
   recognition.onresult = event => {
-    const text = event.results[0][0].transcript;
-    input.value = text;
-    sendMessage();
+    let transcript = "";
+
+    for (let i = 0; i < event.results.length; i++) {
+      if (event.results[i].isFinal) {
+        transcript += event.results[i][0].transcript;
+      }
+    }
+
+    if (transcript.trim()) {
+      $("input").value = transcript.trim();
+      sendMessage();
+    }
   };
 
-  recognition.onerror = () => {
-    statusText.textContent =
-      "No pude escucharte. Revisa el permiso del micrófono.";
+  recognition.onerror = event => {
+    setStatus("Error de micrófono: " + event.error);
   };
 
   recognition.onend = () => {
-    statusText.textContent =
-      "Rem está lista para hablar contigo 💙";
+    listening = false;
+    $("mic").textContent = "🎙️ Hablar";
+    setStatus("Rem está lista 💙");
   };
 
   try {
     recognition.start();
-  } catch {
-    statusText.textContent =
-      "No se pudo iniciar el micrófono. Inténtalo nuevamente.";
+  } catch (error) {
+    setStatus("No se pudo iniciar el micrófono.");
   }
-});
-
-if ("speechSynthesis" in window) {
-  speechSynthesis.getVoices();
 }
 
-loadHistory();
-</script>
+/* =========================================
+   6. COMANDOS Y HERRAMIENTAS LOCALES
+========================================= */
 
+function localCommand(text) {
+  const t = text.toLowerCase().trim();
+
+  if (t === "/hora" || t.includes("qué hora es") ||
+      t.includes("que hora es")) {
+    return "La hora de tu dispositivo es " +
+      new Date().toLocaleTimeString("es-MX");
+  }
+
+  if (t === "/fecha" || t.includes("qué fecha es") ||
+      t.includes("que fecha es")) {
+    return "Hoy es " +
+      new Date().toLocaleDateString("es-MX", {
+        dateStyle: "full"
+      });
+  }
+
+  if (t === "/memoria") {
+    return "Tengo " + data.memories.length +
+      " recuerdos guardados. Puedes administrarlos desde el panel de memoria.";
+  }
+
+  if (t === "/notas") {
+    return "Tienes " + data.notes.length +
+      " notas guardadas.";
+  }
+
+  if (t === "/ayuda") {
+    return [
+      "¡Estas son mis herramientas! 💙",
+      "",
+      "/hora — Consultar la hora.",
+      "/fecha — Consultar la fecha.",
+      "/memoria — Consultar recuerdos.",
+      "/notas — Consultar notas.",
+      "/ayuda — Ver comandos.",
+      "",
+      "También puedo guardar conversaciones, notas y recuerdos."
+    ].join("\n");
+  }
+
+  if (t.startsWith("/nota ")) {
+    const note = text.slice(6).trim();
+
+    if (!note) return "Escribe el contenido después de /nota.";
+
+    data.notes.push(note);
+    saveDatabase();
+    renderNotes();
+
+    return "He guardado tu nota. 💙";
+  }
+
+  if (/^(hola|holi|buenas)([!. ]|$)/i.test(t)) {
+    return "¡Hola! 💙 ¿Qué te gustaría hacer hoy?";
+  }
+
+  return null;
+}
+
+/* =========================================
+   7. CEREBRO DE IA
+========================================= */
+
+function validateEndpoint(value) {
+  try {
+    const url = new URL(value);
+
+    return url.protocol === "https:" &&
+      url.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+async function askAI(text) {
+  const endpoint = data.settings.endpoint.trim();
+
+  if (!endpoint) {
+    return "He recibido tu mensaje. 💙\n\nTodavía no tengo conectado un modelo de inteligencia artificial. Mis herramientas locales funcionan, pero para conversar sobre cualquier tema necesitamos conectar el cerebro de IA mediante nuestro servidor.";
+  }
+
+  if (!validateEndpoint(endpoint)) {
+    return "La dirección del servidor no es válida. Necesitamos una dirección HTTPS.";
+  }
+
+  const chat = currentChat();
+
+  abortController = new AbortController();
+
+  const timeout = setTimeout(() => {
+    abortController?.abort();
+  }, 30000);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      signal: abortController.signal,
+      body: JSON.stringify({
+        message: text,
+        history: chat.messages.slice(-20).map(m => ({
+          role: m.role,
+          content: m.text
+        })),
+        memories: data.memories,
+        personality: data.settings.personality,
+        assistant: data.settings.name
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Error HTTP " + response.status);
+    }
+
+    const result = await response.json();
+
+    if (typeof result.reply !== "string" || !result.reply.trim()) {
+      throw new Error("Formato de respuesta incorrecto.");
+    }
+
+    return result.reply.trim();
+
+  } catch (error) {
+    if (error.name === "AbortError") {
+      return "La solicitud fue detenida o tardó demasiado. Podemos intentarlo otra vez.";
+    }
+
+    console.error("Error del cerebro:", error);
+
+    return "No pude comunicarme con el servidor de IA. Revisa tu conexión y la configuración de Cloudflare. Tus conversaciones siguen guardadas. 💙";
+
+  } finally {
+    clearTimeout(timeout);
+    abortController = null;
+  }
+}
+
+function stopAI() {
+  if (abortController) {
+    abortController.abort();
+    setStatus("Solicitud detenida.");
+  }
+}
+
+/* =========================================
+   8. ENVÍO DE MENSAJES
+========================================= */
+
+async function sendMessage() {
+  if (busy) return;
+
+  const text = $("input").value.trim();
+  if (!text) return;
+
+  if (!currentChat()) createChat();
+
+  $("input").value = "";
+  addMessage(text, "user");
+
+  const local = localCommand(text);
+
+  if (local !== null) {
+    addMessage(local, "assistant");
+    speak(local);
+    return;
+  }
+
+  busy = true;
+  $("send").disabled = true;
+  setStatus("Rem está pensando...");
+
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.textContent = "Rem está preparando su respuesta...";
+  $("chat").appendChild(typing);
+
+  try {
+    const answer = await askAI(text);
+
+    typing.remove();
+
+    addMessage(answer, "assistant");
+    speak(answer);
+
+  } finally {
+    typing.remove();
+    busy = false;
+    $("send").disabled = false;
+    setStatus("Rem está lista para ayudarte 💙");
+  }
+}
+
+/* =========================================
+   9. MEMORIA
+========================================= */
+
+function renderMemories() {
+  const list = $("memoryList");
+  list.replaceChildren();
+
+  data.memories.forEach((memory, index) => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const text = document.createElement("span");
+    text.textContent = memory;
+    item.appendChild(text);
+
+    const edit = document.createElement("button");
+    edit.textContent = "Editar";
+
+    edit.addEventListener("click", () => {
+      const updated = prompt("Editar recuerdo:", memory);
+
+      if (updated === null || !updated.trim()) return;
+
+      data.memories[index] = updated.trim();
+      saveDatabase();
+      renderMemories();
+    });
+
+    const remove = document.createElement("button");
+    remove.textContent = "Eliminar";
+
+    remove.addEventListener("click", () => {
+      if (!confirm("¿Eliminar este recuerdo?")) return;
+
+      data.memories.splice(index, 1);
+      saveDatabase();
+      renderMemories();
+    });
+
+    item.append(edit, remove);
+    list.appendChild(item);
+  });
+}
+
+function addMemory() {
+  const value = $("memoryInput").value.trim();
+
+  if (!value) return;
+
+  if (data.memories.length >= 200) {
+    alert("Has alcanzado el límite de recuerdos.");
+    return;
+  }
+
+  data.memories.push(value);
+  $("memoryInput").value = "";
+
+  saveDatabase();
+  renderMemories();
+}
+
+/* =========================================
+   10. NOTAS
+========================================= */
+
+function renderNotes() {
+  const list = $("noteList");
+  list.replaceChildren();
+
+  data.notes.forEach((note, index) => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const text = document.createElement("span");
+    text.textContent = note;
+    item.appendChild(text);
+
+    const edit = document.createElement("button");
+    edit.textContent = "Editar";
+
+    edit.addEventListener("click", () => {
+      const updated = prompt("Editar nota:", note);
+
+      if (updated === null || !updated.trim()) return;
+
+      data.notes[index] = updated.trim();
+      saveDatabase();
+      renderNotes();
+    });
+
+    const remove = document.createElement("button");
+    remove.textContent = "Eliminar";
+
+    remove.addEventListener("click", () => {
+      if (!confirm("¿Eliminar esta nota?")) return;
+
+      data.notes.splice(index, 1);
+      saveDatabase();
+      renderNotes();
+    });
+
+    item.append(edit, remove);
+    list.appendChild(item);
+  });
+}
+
+function addNote() {
+  const value = $("noteInput").value.trim();
+
+  if (!value) return;
+
+  data.notes.push(value);
+  $("noteInput").value = "";
+
+  saveDatabase();
+  renderNotes();
+}
+
+/* =========================================
+   11. CONFIGURACIÓN
+========================================= */
+
+function applySettings() {
+  document.body.classList.toggle(
+    "light",
+    data.settings.theme === "light"
+  );
+
+  $("brandName").textContent = data.settings.name;
+  $("voice").textContent = data.settings.voice
+    ? "🔊 Voz ON"
+    : "🔇 Voz OFF";
+
+  $("themeBtn").textContent =
+    data.settings.theme === "light" ? "☀️" : "🌙";
+}
+
+function togglePanel(id) {
+  const ids = ["settingsPanel", "memoryPanel", "notesPanel"];
+
+  ids.forEach(panel => {
+    $(panel).classList.toggle(
+      "show",
+      panel === id && !$(panel).classList.contains("show")
+    );
+  });
+}
+
+function saveSettings() {
+  data.settings.name =
+    $("assistantName").value.trim() || "Rem";
+
+  data.settings.personality =
+    $("personality").value.trim() || DEFAULTS.settings.personality;
+
+  data.settings.endpoint = $("endpoint").value.trim();
+
+  if (data.settings.endpoint &&
+      !validateEndpoint(data.settings.endpoint)) {
+    alert("La dirección del servidor debe utilizar HTTPS.");
+    return;
+  }
+
+  saveDatabase();
+  applySettings();
+  setStatus("Configuración guardada 💙");
+}
+
+/* =========================================
+   12. RESPALDOS
+========================================= */
+
+function exportBackup() {
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download =
+    "rem-backup-" + new Date().toISOString().slice(0,10) + ".json";
+
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function importBackup(file) {
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+
+      if (
+        !imported ||
+        !Array.isArray(imported.chats) ||
+        !Array.isArray(imported.memories) ||
+        !Array.isArray(imported.notes) ||
+        !imported.settings
+      ) {
+        throw new Error("El archivo no tiene el formato de Rem.");
+      }
+
+      if (!confirm("¿Reemplazar los datos actuales con este respaldo?")) {
+        return;
+      }
+
+      data = {
+        ...structuredClone(DEFAULTS),
+        ...imported,
+        settings: {
+          ...DEFAULTS.settings,
+          ...imported.settings
+        }
+      };
+
+      saveDatabase();
+      renderAll();
+
+      setStatus("Respaldo restaurado correctamente 💙");
+
+    } catch (error) {
+      alert("No se pudo importar: " + error.message);
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+/* =========================================
+   13. EVENTOS
+========================================= */
+
+$("send").addEventListener("click", sendMessage);
+
+$("input").addEventListener("keydown", event => {
+  if (event.key === "Enter") sendMessage();
+});
+
+$("newChat").addEventListener("click", createChat);
+
+$("searchChats").addEventListener("input", renderChatList);
+
+$("mic").addEventListener("click", startMicrophone);
+$("voice").addEventListener("click", toggleVoice);
+$("stopVoice").addEventListener("click", stopVoice);
+$("stopAI").addEventListener("click", stopAI);
+
+$("themeBtn").addEventListener("click", () => {
+  data.settings.theme =
+    data.settings.theme === "light" ? "dark" : "light";
+
+  saveDatabase();
+  applySettings();
+});
+
+$("settingsBtn").addEventListener("click", () => {
+  $("assistantName").value = data.settings.name;
+  $("personality").value = data.settings.personality;
+  $("endpoint").value = data.settings.endpoint;
+
+  togglePanel("settingsPanel");
+});
+
+$("saveSettings").addEventListener("click", saveSettings);
+
+$("memoryBtn").addEventListener("click", () => {
+  togglePanel("memoryPanel");
+});
+
+$("notesBtn").addEventListener("click", () => {
+  togglePanel("notesPanel");
+});
+
+$("addMemory").addEventListener("click", addMemory);
+$("addNote").addEventListener("click", addNote);
+
+$("exportBtn").addEventListener("click", exportBackup);
+
+$("importBtn").addEventListener("click", () => {
+  $("importFile").click();
+});
+
+$("importFile").addEventListener("change", event => {
+  importBackup(event.target.files[0]);
+  event.target.value = "";
+});
+
+/* =========================================
+   14. INICIALIZACIÓN
+========================================= */
+
+function initializeRem() {
+  if (!data.chats.length) {
+    createChat();
+  } else {
+    if (!data.chats.some(c => c.id === data.activeChat)) {
+      data.activeChat = data.chats[0].id;
+    }
+
+    renderAll();
+  }
+
+  if ("speechSynthesis" in window) {
+    getVoices();
+
+    speechSynthesis.onvoiceschanged = () => {
+      getVoices();
+    };
+  }
+
+  saveDatabase();
+}
+
+window.addEventListener("pagehide", saveDatabase);
+
+initializeRem();
+
+</script>
 </body>
 </html>
